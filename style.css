@@ -1,0 +1,696 @@
+
+/* =====================================
+   SPENDEN DRUCK – NEUES WEBSITE-DESIGN
+   ===================================== */
+
+:root {
+    --orange: #e85d2a;
+    --orange-dark: #c7471e;
+    --orange-light: #fff0e6;
+    --background: #fffaf6;
+    --white: #ffffff;
+    --text: #292929;
+    --muted: #686868;
+    --border: #f0e5dc;
+    --shadow: 0 8px 30px rgba(75, 43, 25, 0.08);
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    transition: color 0.25s ease, background 0.25s ease;
+}
+
+/* =====================================
+   KOPFBEREICH
+   ===================================== */
+
+.header {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 14px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 20px rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    color: var(--orange);
+    font-size: 21px;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #555;
+}
+
+nav {
+    display: flex;
+    gap: 19px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    font-size: 13px;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: var(--orange);
+    transition: width 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* =====================================
+   STARTBEREICH
+   ===================================== */
+
+.hero {
+    min-height: 540px;
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 85% 20%,
+        rgba(255, 255, 255, 0.65), transparent 28%),
+        linear-gradient(125deg, #fff2e8, #ffddc9);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: 8%;
+    bottom: -150px;
+    border: 35px solid rgba(232, 93, 42, 0.08);
+    border-radius: 50%;
+}
+
+.hero > div {
+    max-width: 720px;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.8s ease both;
+}
+
+.klein {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+    color: #272727;
+}
+
+.hero p:not(.klein) {
+    max-width: 600px;
+    margin-bottom: 30px;
+    font-size: 17px;
+    color: #555;
+}
+
+/* =====================================
+   BUTTONS
+   ===================================== */
+
+.button {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    padding: 14px 26px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(232, 93, 42, 0.2);
+    transition: 0.25s ease;
+}
+
+.button:hover {
+    background: var(--orange-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(232, 93, 42, 0.25);
+}
+
+.button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+/* =====================================
+   ALLGEMEINE BEREICHE
+   ===================================== */
+
+.section {
+    padding: 90px 9%;
+    text-align: center;
+}
+
+.section h2,
+.wunsch-section h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.einleitung {
+    max-width: 750px;
+    margin: 0 auto 42px;
+    color: var(--muted);
+}
+
+/* =====================================
+   ÜBER UNS
+   ===================================== */
+
+.werte {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 45px;
+}
+
+.wert {
+    background: var(--white);
+    padding: 32px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.wert:hover {
+    transform: translateY(-6px);
+    border-color: #f5b69d;
+}
+
+.wert h3 {
+    color: var(--orange);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+/* =====================================
+   PRODUKTE
+   ===================================== */
+
+.produkte {
+    background: #fff1e8;
+}
+
+.produkt-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 42px;
+}
+
+.produkt {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-align: left;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.produkt:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(75, 43, 25, 0.13);
+}
+
+.produkt img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    padding: 16px;
+    background: #fffaf6;
+    transition: transform 0.3s ease;
+}
+
+.produkt:hover img {
+    transform: scale(1.04);
+}
+
+.produkt-info {
+    padding: 22px;
+}
+
+.produkt-info h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.produkt-info p {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 70px;
+    margin-bottom: 14px;
+}
+
+.produkt-info strong {
+    display: block;
+    color: var(--orange);
+    font-size: 23px;
+}
+
+.produkt-info small {
+    color: #777;
+}
+
+/* =====================================
+   ENTWICKLUNG – MERKI
+   ===================================== */
+
+.entwicklung {
+    background: #fffaf6;
+}
+
+.entwicklung-box {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--orange);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: left;
+}
+
+.entwicklung-box h3 {
+    font-size: 23px;
+    margin-bottom: 20px;
+    color: var(--orange);
+}
+
+.entwicklung-box p {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   AKTIONEN
+   ===================================== */
+
+.aktionen {
+    background: #fff1e8;
+}
+
+.aktion-box {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: left;
+}
+
+.aktion-box h3 {
+    color: var(--orange);
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.aktion-box p {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.aktion-box strong {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+/* =====================================
+   WUNSCHBESTELLUNG
+   ===================================== */
+
+.wunsch-section {
+    padding: 95px 10%;
+    background: white;
+    text-align: center;
+}
+
+.wunsch-inhalt {
+    max-width: 850px;
+    margin: auto;
+}
+
+.wunsch-inhalt p:not(.klein) {
+    color: #555;
+    margin-bottom: 22px;
+}
+
+.wunsch-inhalt .button {
+    margin-top: 15px;
+}
+
+/* =====================================
+   FEEDBACK
+   ===================================== */
+
+.feedback {
+    background: #fffaf6;
+}
+
+.feedback form {
+    max-width: 650px;
+    margin: 35px auto 0;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.feedback form label {
+    font-weight: bold;
+    margin-top: 10px;
+    color: #333;
+}
+
+.feedback form input,
+.feedback form select,
+.feedback form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e4ddd7;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    background: #fffaf6;
+    color: var(--text);
+    transition: 0.2s ease;
+}
+
+.feedback form input:focus,
+.feedback form select:focus,
+.feedback form textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(232, 93, 42, 0.12);
+}
+
+.feedback form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.feedback form button {
+    margin-top: 15px;
+    align-self: flex-start;
+}
+
+.feedback-success {
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 30px;
+    background: #effaf1;
+    border: 1px solid #ccebd1;
+    border-radius: var(--radius);
+    color: #245c32;
+    text-align: left;
+    animation: fadeIn 0.5s ease both;
+}
+
+.feedback-success h3 {
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+#feedback-error {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 15px;
+    color: #a52c20;
+    background: #fff0ed;
+    border-radius: 10px;
+    text-align: left;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =====================================
+   KONTAKT
+   ===================================== */
+
+.kontakt {
+    background: linear-gradient(120deg, #fff0e4, #ffe2d2);
+}
+
+.kontakt p:not(.klein) {
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+
+.kontakt a:not(.button) {
+    color: var(--orange-dark);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.kontakt a:not(.button):hover {
+    text-decoration: underline;
+}
+
+/* =====================================
+   FOOTER
+   ===================================== */
+
+footer {
+    background: #262626;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+footer h3 {
+    color: #ff8757;
+    letter-spacing: 2px;
+    font-size: 22px;
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 8px;
+    color: #ddd;
+}
+
+/* =====================================
+   ANIMATIONEN
+   ===================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   TABLET
+   ===================================== */
+
+@media (max-width: 1100px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .produkt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =====================================
+   HANDY
+   ===================================== */
+
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 175px;
+    }
+
+    .header {
+        padding: 12px 4%;
+    }
+
+    .logo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .logo h2 {
+        font-size: 19px;
+    }
+
+    nav {
+        gap: 10px 15px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 440px;
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p:not(.klein) {
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .werte,
+    .produkt-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wert {
+        padding: 26px 20px;
+    }
+
+    .produkt img {
+        height: 240px;
+    }
+
+    .entwicklung-box,
+    .aktion-box {
+        padding: 25px 20px;
+    }
+
+    .entwicklung-box h3,
+    .aktion-box h3 {
+        font-size: 20px;
+    }
+
+    .wunsch-section {
+        padding: 65px 7%;
+    }
+
+    .feedback form {
+        padding: 22px;
+    }
+
+    .feedback form button {
+        width: 100%;
+    }
+
+    .feedback-success {
+        padding: 22px;
+    }
+
+    .button {
+        text-align: center;
+    }
+}
+
+/* Weniger Animationen, wenn am Gerät gewünscht */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
